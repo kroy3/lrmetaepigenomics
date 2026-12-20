@@ -55,29 +55,21 @@ process NANOMOTIF_FIND_MOTIFS {
     # Nextflow inputs are symlinks into the work dir (sometimes read-only or outside),
     # so copy pileup locally to ensure tabix can write the index alongside it
     cp -L ${pileup} pileup.bed.gz
-    # nanomotif strictly supports modification codes 'm' (5mC/4mC) and 'a' (6mA).
-    # Other marks like 'h' (5hmC) or unsupported codes cause RuntimeError.
-    # We retain header lines and rows where column 4 is 'm', 'a', '21839', or begins with m/a.
+    # Keep only the modification codes nanomotif supports: 'a' (6mA), 'm' (5mC)
+    # and '21839' (4mC, ChEBI:21839). nanomotif looks each code up in its
+    # MOD_TYPE_TO_CANONICAL table, so any other code (e.g. 'h', 5hmC) raises a KeyError.
+    # Rows are passed through unchanged: 21839 is 4mC on C and must not be relabelled.
     python3 - << 'EOF'
 import gzip, pysam
+SUPPORTED_MOD_CODES = {'a', 'm', '21839'}
 with gzip.open('pileup.bed.gz', 'rt') as fin, open('pileup_clean.bed', 'w') as fout:
     for line in fin:
         if line.startswith('#'):
             fout.write(line)
             continue
-        parts = line.strip().split('\t')
-        if len(parts) > 3:
-            mod = parts[3]
-            # Convert 21839 (standard ChEBI 6mA) to 'a' if present
-            if mod == '21839':
-                parts[3] = 'a'
-                print(*parts, sep='\t', file=fout)
-            elif mod in ('m', 'a'):
-                fout.write(line)
-            elif mod == 'h':
-                continue
-            else:
-                continue
+        parts = line.split('\t', 4)
+        if len(parts) > 3 and parts[3] in SUPPORTED_MOD_CODES:
+            fout.write(line)
 
 pysam.tabix_compress('pileup_clean.bed', 'pileup.bed.gz', force=True)
 pysam.tabix_index('pileup.bed.gz', preset='bed', force=True)
