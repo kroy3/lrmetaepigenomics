@@ -15,6 +15,8 @@ Initial release of nf-core/lrmetaepigenomics, created with the [nf-core](https:/
 
 ### `Fixed`
 
+- `GTDBTK_CLASSIFYWF`: pass `--extension fa.gz` so GTDB-Tk finds the MetaBAT2 bins, and run it on bins only instead of falling back to the whole assembly when no bins are produced.
+
 ### `Dependencies`
 
 ### `Deprecated`

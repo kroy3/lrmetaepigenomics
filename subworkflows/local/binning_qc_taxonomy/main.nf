@@ -26,7 +26,7 @@ workflow BINNING_QC_TAXONOMY {
         ch_metabat_in
     )
 
-    // Fallback: if MetaBAT2 produces 0 bins, evaluate the assembly contigs directly
+    // CheckM2 fallback: if MetaBAT2 produces 0 bins, evaluate the assembly contigs directly
     def ch_bins_or_contigs = ch_contigs
         .join(METABAT2_METABAT2.out.fasta, remainder: true)
         .map { meta, contigs, bins ->
@@ -43,9 +43,10 @@ workflow BINNING_QC_TAXONOMY {
     }
 
     // 4. GTDB-Tk taxonomic classification (when DB provided)
+    //    Runs on MetaBAT2 bins only: a whole assembly is not a single genome, so samples without bins are skipped
     if (ch_gtdb_db) {
         GTDBTK_CLASSIFYWF(
-            ch_bins_or_contigs,
+            METABAT2_METABAT2.out.fasta,
             ch_gtdb_db,
             false
         )
