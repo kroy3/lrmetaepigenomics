@@ -1,0 +1,131 @@
+{
+    "-profile test": {
+        "content": [
+            {
+                "METABAT2_JGISUMMARIZEBAMCONTIGDEPTHS": {
+                    "metabat2": 2.17
+                },
+                "METABAT2_METABAT2": {
+                    "metabat2": 2.17
+                },
+                "MODKIT_PILEUP": {
+                    "modkit": "0.6.4"
+                },
+                "NANOMOTIF_FIND_MOTIFS": {
+                    "nanomotif": "1.1.2"
+                },
+                "SAMTOOLS_STATS": {
+                    "samtools": 1.25
+                },
+                "Workflow": {
+                    "nf-core/lrmetaepigenomics": "v1.0.0dev"
+                }
+            },
+            [
+                "metabat2",
+                "metabat2/bins",
+                "metabat2/bins/KPNEU_TEST.tsv.gz",
+                "metabat2/depth",
+                "metabat2/depth/KPNEU_TEST.txt.gz",
+                "modkit",
+                "modkit/pileup",
+                "modkit/pileup/KPNEU_TEST.bed.gz",
+                "multiqc",
+                "multiqc/multiqc_data",
+                "multiqc/multiqc_data/llms-full.txt",
+                "multiqc/multiqc_data/multiqc.log",
+                "multiqc/multiqc_data/multiqc.parquet",
+                "multiqc/multiqc_data/multiqc_citations.txt",
+                "multiqc/multiqc_data/multiqc_data.json",
+                "multiqc/multiqc_data/multiqc_general_stats.txt",
+                "multiqc/multiqc_data/multiqc_samtools_stats.txt",
+                "multiqc/multiqc_data/multiqc_software_versions.txt",
+                "multiqc/multiqc_data/multiqc_sources.txt",
+                "multiqc/multiqc_data/samtools-stats-dp.txt",
+                "multiqc/multiqc_data/samtools_alignment_plot.txt",
+                "multiqc/multiqc_plots",
+                "multiqc/multiqc_plots/pdf",
+                "multiqc/multiqc_plots/pdf/samtools-stats-dp.pdf",
+                "multiqc/multiqc_plots/pdf/samtools_alignment_plot-cnt.pdf",
+                "multiqc/multiqc_plots/pdf/samtools_alignment_plot-pct.pdf",
+                "multiqc/multiqc_plots/png",
+                "multiqc/multiqc_plots/png/samtools-stats-dp.png",
+                "multiqc/multiqc_plots/png/samtools_alignment_plot-cnt.png",
+                "multiqc/multiqc_plots/png/samtools_alignment_plot-pct.png",
+                "multiqc/multiqc_plots/svg",
+                "multiqc/multiqc_plots/svg/samtools-stats-dp.svg",
+                "multiqc/multiqc_plots/svg/samtools_alignment_plot-cnt.svg",
+                "multiqc/multiqc_plots/svg/samtools_alignment_plot-pct.svg",
+                "multiqc/multiqc_report.html",
+                "nanomotif",
+                "nanomotif/KPNEU_TEST_nanomotif",
+                "nanomotif/KPNEU_TEST_nanomotif/args.motif_discovery.json",
+                "nanomotif/KPNEU_TEST_nanomotif/bin-motifs.tsv",
+                "nanomotif/KPNEU_TEST_nanomotif/logs",
+                "nanomotif/KPNEU_TEST_nanomotif/logs/motif_discovery.main.log",
+                "nanomotif/KPNEU_TEST_nanomotif/precleanup-motifs",
+                "nanomotif/KPNEU_TEST_nanomotif/precleanup-motifs/unbinned-a",
+                "nanomotif/KPNEU_TEST_nanomotif/precleanup-motifs/unbinned-a/motifs-noise-merge-sub-complement.tsv",
+                "nanomotif/KPNEU_TEST_nanomotif/precleanup-motifs/unbinned-a/motifs-noise-merge-sub.tsv",
+                "nanomotif/KPNEU_TEST_nanomotif/precleanup-motifs/unbinned-a/motifs-noise-merge.tsv",
+                "nanomotif/KPNEU_TEST_nanomotif/precleanup-motifs/unbinned-a/motifs-noise.tsv",
+                "nanomotif/KPNEU_TEST_nanomotif/precleanup-motifs/unbinned-a/motifs.tsv",
+                "nanomotif/KPNEU_TEST_nanomotif/precleanup-motifs/unbinned-m",
+                "nanomotif/KPNEU_TEST_nanomotif/precleanup-motifs/unbinned-m/motifs-noise-merge-sub-complement.tsv",
+                "nanomotif/KPNEU_TEST_nanomotif/precleanup-motifs/unbinned-m/motifs-noise-merge-sub.tsv",
+                "nanomotif/KPNEU_TEST_nanomotif/precleanup-motifs/unbinned-m/motifs-noise-merge.tsv",
+                "nanomotif/KPNEU_TEST_nanomotif/precleanup-motifs/unbinned-m/motifs-noise.tsv",
+                "nanomotif/KPNEU_TEST_nanomotif/precleanup-motifs/unbinned-m/motifs.tsv",
+                "nanomotif/KPNEU_TEST_nanomotif/temp",
+                "nanomotif/KPNEU_TEST_nanomotif/temp/contig_bin.tsv",
+                "nanomotif/KPNEU_TEST_nanomotif/temp/unbinned",
+                "nanomotif/KPNEU_TEST_nanomotif/temp/unbinned/background_pssm.txt",
+                "nanomotif/KPNEU_TEST_nanomotif/temp/unbinned/background_sequences.fasta",
+                "nanomotif/KPNEU_TEST_nanomotif/temp/unbinned/methylation_sequences_a.fasta",
+                "nanomotif/KPNEU_TEST_nanomotif/temp/unbinned/methylation_sequences_m.fasta",
+                "nanomotif/KPNEU_TEST_nanomotif/temp/unbinned/motif_graph_a.gml",
+                "nanomotif/KPNEU_TEST_nanomotif/temp/unbinned/motif_graph_m.gml",
+                "pipeline_info",
+                "pipeline_info/nf_core_lrmetaepigenomics_software_mqc_versions.yml",
+                "samtools",
+                "samtools/stats",
+                "samtools/stats/KPNEU_TEST.stats"
+            ],
+            [
+                "KPNEU_TEST.tsv.gz:md5,4cc4891923f24f5bff857e1bdf7a2ea7",
+                "KPNEU_TEST.txt.gz:md5,952385c1b461bce709892490dc247fc8",
+                "KPNEU_TEST.bed.gz:md5,bd80b850e7e3b64340cf982c5c36ce60",
+                "multiqc_citations.txt:md5,ee1baba4adea57b43a9ae59ce7e1dd7f",
+                "multiqc_general_stats.txt:md5,b8bca0b4e45011f76982ba1a5005b6fd",
+                "multiqc_samtools_stats.txt:md5,e0a00bbf93d4aa1945dcb1132e0aca9e",
+                "samtools-stats-dp.txt:md5,4a7b63ec6b41ed51036f1a66c60c8f7f",
+                "samtools_alignment_plot.txt:md5,2ef271e1d0e99af546f403648377cba7",
+                "args.motif_discovery.json:md5,32df82839de914b80b1ed846d6a69b80",
+                "bin-motifs.tsv:md5,dc5871da71d0a17360fdbea7224591ba",
+                "motifs-noise-merge-sub-complement.tsv:md5,8de597aabc666692a57b20955acbbb49",
+                "motifs-noise-merge-sub.tsv:md5,c6b19b78906fdf47642b75a1a8b9e13e",
+                "motifs-noise-merge.tsv:md5,c6b19b78906fdf47642b75a1a8b9e13e",
+                "motifs-noise.tsv:md5,c6b19b78906fdf47642b75a1a8b9e13e",
+                "motifs.tsv:md5,c6b19b78906fdf47642b75a1a8b9e13e",
+                "motifs-noise-merge-sub-complement.tsv:md5,68126541c43248aefd5cc792e1eeede1",
+                "motifs-noise-merge-sub.tsv:md5,bd87fe1a2d1c3516530c549719870761",
+                "motifs-noise-merge.tsv:md5,bd87fe1a2d1c3516530c549719870761",
+                "motifs-noise.tsv:md5,9890522d80316b2fd58fda5fa734933b",
+                "motifs.tsv:md5,9890522d80316b2fd58fda5fa734933b",
+                "contig_bin.tsv:md5,c6237e24083355794709d41f9e994810",
+                "background_pssm.txt:md5,9cfd15791e18382cc460df02d9e816e8",
+                "background_sequences.fasta:md5,76952f1135a62c028eb85030c230cdee",
+                "methylation_sequences_a.fasta:md5,d894d709bfbd065ce1e4699bacce61b7",
+                "methylation_sequences_m.fasta:md5,15aa3b6ce2e1fd0d66d6e1138049a279",
+                "motif_graph_a.gml:md5,fda283b349b73a65113b6ea50954e8b2",
+                "motif_graph_m.gml:md5,73ffc45f2af69d55b2598c307cb33d44",
+                "KPNEU_TEST.stats:md5,4fd1c5978d3db5a5df463e2cbda18686"
+            ]
+        ],
+        "timestamp": "2026-12-22T15:59:30.448750904",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    }
+}
