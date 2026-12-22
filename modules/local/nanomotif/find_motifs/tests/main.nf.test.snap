@@ -1,0 +1,155 @@
+{
+    "6mA and 5mC pileup": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "test"
+                    },
+                    "bin-motifs.tsv:md5,dc5871da71d0a17360fdbea7224591ba"
+                ]
+            ],
+            {
+                "versions_nanomotif": [
+                    [
+                        "NANOMOTIF_FIND_MOTIFS",
+                        "nanomotif",
+                        "1.1.2"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-22T16:24:18.228406989",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        [
+                            "bin-motifs.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "motifs.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        ]
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        [
+                            "bin-motifs.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "motifs.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        ]
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "motifs.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "3": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "bin-motifs.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "4": [
+                    [
+                        "NANOMOTIF_FIND_MOTIFS",
+                        "nanomotif",
+                        "1.1.2"
+                    ]
+                ],
+                "bin_motifs": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "bin-motifs.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "motifs": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "motifs.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "nanomotif_dir": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        [
+                            "bin-motifs.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "motifs.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        ]
+                    ]
+                ],
+                "tsv": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        [
+                            "bin-motifs.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "motifs.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        ]
+                    ]
+                ],
+                "versions_nanomotif": [
+                    [
+                        "NANOMOTIF_FIND_MOTIFS",
+                        "nanomotif",
+                        "1.1.2"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-22T16:25:11.31589344",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "6mA and 4mC pileup - 4mC is not relabelled as 6mA": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "test"
+                    },
+                    "bin-motifs.tsv:md5,6b05849884622eb11cbb857d2cb833b4"
+                ]
+            ],
+            {
+                "versions_nanomotif": [
+                    [
+                        "NANOMOTIF_FIND_MOTIFS",
+                        "nanomotif",
+                        "1.1.2"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-22T16:24:51.992789262",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    }
+}

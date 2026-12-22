@@ -1,0 +1,120 @@
+nextflow_process {
+
+    name "Test Process NANOMOTIF_FIND_MOTIFS"
+    script "../main.nf"
+    process "NANOMOTIF_FIND_MOTIFS"
+
+    tag "modules"
+    tag "modules_local"
+    tag "nanomotif"
+    tag "nanomotif/find_motifs"
+
+    setup {
+        run("MODKIT_PILEUP") {
+            script "../../../../nf-core/modkit/pileup/main.nf"
+            process {
+                """
+                input[0] = [
+                    [ id:'test' ],
+                    file(params.pipelines_testdata_base_path + 'testdata/kpneu_contig1.mod.bam', checkIfExists: true),
+                    file(params.pipelines_testdata_base_path + 'testdata/kpneu_contig1.mod.bam.bai', checkIfExists: true)
+                ]
+                input[1] = [
+                    [ id:'test' ],
+                    file(params.pipelines_testdata_base_path + 'testdata/kpneu_contig1.fasta', checkIfExists: true),
+                    []
+                ]
+                input[2] = [ [ id:'empty' ], [] ]
+                """
+            }
+        }
+    }
+
+    test("6mA and 5mC pileup") {
+
+        when {
+            process {
+                """
+                input[0] = MODKIT_PILEUP.out.bedgz.map { meta, bedgz ->
+                    [ meta, file(params.pipelines_testdata_base_path + 'testdata/kpneu_contig1.fasta', checkIfExists: true), bedgz, [] ]
+                }
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            def motifs = path(process.out.bin_motifs[0][1]).readLines()*.split('\t')
+            def header = motifs.head() as List
+            def found  = motifs.tail().collect { row -> [ row[header.indexOf('motif')], row[header.indexOf('mod_type')] ] }
+            assertAll(
+                { assert found.toSet() == [ ['GATC', 'a'], ['CCWGG', 'm'] ].toSet() },
+                { assert snapshot(
+                    process.out.bin_motifs,
+                    process.out.findAll { key, val -> key.startsWith('versions') }
+                ).match() }
+            )
+        }
+    }
+
+    test("6mA and 4mC pileup - 4mC is not relabelled as 6mA") {
+
+        setup {
+            run("RELABEL_PILEUP") {
+                script "./relabel_pileup.nf"
+                process {
+                    """
+                    input[0] = MODKIT_PILEUP.out.bedgz
+                    """
+                }
+            }
+        }
+
+        when {
+            process {
+                """
+                input[0] = RELABEL_PILEUP.out.bedgz.map { meta, bedgz ->
+                    [ meta, file(params.pipelines_testdata_base_path + 'testdata/kpneu_contig1.fasta', checkIfExists: true), bedgz, [] ]
+                }
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            def motifs = path(process.out.bin_motifs[0][1]).readLines()*.split('\t')
+            def header = motifs.head() as List
+            def found  = motifs.tail().collect { row -> [ row[header.indexOf('motif')], row[header.indexOf('mod_type')] ] }
+            assertAll(
+                // 21839 is the ChEBI code for 4mC
+                { assert found.toSet() == [ ['GATC', 'a'], ['CCWGG', '21839'] ].toSet() },
+                { assert snapshot(
+                    process.out.bin_motifs,
+                    process.out.findAll { key, val -> key.startsWith('versions') }
+                ).match() }
+            )
+        }
+    }
+
+    test("stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = MODKIT_PILEUP.out.bedgz.map { meta, bedgz ->
+                    [ meta, file(params.pipelines_testdata_base_path + 'testdata/kpneu_contig1.fasta', checkIfExists: true), bedgz, [] ]
+                }
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+}
