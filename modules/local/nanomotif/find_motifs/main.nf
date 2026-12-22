@@ -56,8 +56,8 @@ process NANOMOTIF_FIND_MOTIFS {
     # so copy pileup locally to ensure tabix can write the index alongside it
     cp -L ${pileup} pileup.bed.gz
     # Keep only the modification codes nanomotif supports: 'a' (6mA), 'm' (5mC)
-    # and '21839' (4mC, ChEBI:21839). nanomotif looks each code up in its
-    # MOD_TYPE_TO_CANONICAL table, so any other code (e.g. 'h', 5hmC) raises a KeyError.
+    # and '21839' (4mC, ChEBI:21839). Any other code (e.g. 'h', 5hmC) stops nanomotif
+    # with 'RuntimeError: Unsupported mod type'.
     # Rows are passed through unchanged: 21839 is 4mC on C and must not be relabelled.
     python3 - << 'EOF'
 import gzip, pysam
