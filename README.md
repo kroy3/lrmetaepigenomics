@@ -21,17 +21,18 @@
 
 ## Introduction
 
-**nf-core/lrmetaepigenomics** is a bioinformatics pipeline for long-read metagenomic epigenomics (Oxford Nanopore and PacBio). Starting from basecalled modified BAM (`modBAM`) files and metagenomic assemblies (`assembly.fasta`), the pipeline performs native base-modification profiling, de novo methylated motif discovery, metagenomic binning, and epigenetic linkage of mobile genetic elements (plasmids and viruses) back to host bacterial MAGs.
+**nf-core/lrmetaepigenomics** is a bioinformatics pipeline for long-read metagenomic epigenomics (Oxford Nanopore and PacBio). Starting from modified BAM (`modBAM`) files aligned to their metagenomic assemblies (`assembly.fasta`), the pipeline performs native base-modification profiling, de novo methylated motif discovery, metagenomic binning, and identification of mobile genetic elements (plasmids and viruses).
 
 > [!NOTE]
 > For Oxford Nanopore data, basecalling is intentionally decoupled from this workflow. We recommend using an established upstream basecalling workflow such as [EPI2ME `wf-basecalling`](https://github.com/epi2me-labs/wf-basecalling) to generate `modBAM` files containing `MM`/`ML` modification tags prior to running `nf-core/lrmetaepigenomics`.
 
-1. Input validation and BAM alignment/indexing (`samtools`, `minimap2` when unaligned)
-2. Modified base methylation pileup (`modkit`)
-3. Metagenomic binning, MAG quality assessment, and taxonomic classification (`MetaBAT2` / `SemiBin2`, `CheckM2`, `GTDB-Tk`)
-4. Mobile genetic element (plasmid and virus) identification (`geNomad`)
-5. De novo methylated motif discovery and epigenetic MGE-to-host linkage (`Nanomotif` / `modkit`)
-6. Unified quality and summary reporting (`MultiQC`)
+1. Input validation, BAM indexing when no index is given, and alignment statistics (`samtools`)
+2. Metagenomic binning (`MetaBAT2`)
+3. MAG quality assessment (`CheckM2`, needs `--checkm2_db`) and taxonomic classification (`GTDB-Tk`, needs `--gtdb_db`)
+4. Modified base methylation pileup (`modkit`)
+5. De novo methylated motif discovery (`Nanomotif`)
+6. Mobile genetic element (plasmid and virus) identification (`geNomad`, needs `--genomad_db`)
+7. Unified quality and summary reporting (`MultiQC`)
 
 ## Usage
 
@@ -50,8 +51,8 @@ SAMPLE1,/path/to/sample1.mod.bam,/path/to/sample1.mod.bam.bai,/path/to/sample1.a
 Each row represents a sample with the following columns:
 
 - `sample`: Unique sample identifier (no spaces).
-- `bam`: Path to the basecalled long-read modified BAM (`modBAM`, `.bam`) containing `MM`/`ML` tags.
-- `bai`: Optional path to the corresponding BAM index (`.bam.bai`).
+- `bam`: Path to the long-read modified BAM (`modBAM`, `.bam`) containing `MM`/`ML` tags. It must be aligned to the `assembly` in the same row and coordinate-sorted, as the pipeline does not align reads.
+- `bai`: Optional path to the corresponding BAM index (`.bam.bai`). The pipeline creates it when this is left empty.
 - `assembly`: Path to the sample's metagenomic assembly FASTA (`.fa`, `.fna`, `.fasta`, optionally `.gz`).
 
 Now, you can run the pipeline using:
@@ -62,6 +63,14 @@ nextflow run nf-core/lrmetaepigenomics \
    --input samplesheet.csv \
    --outdir <OUTDIR>
 ```
+
+CheckM2, GTDB-Tk and geNomad only run when you provide their databases:
+
+| Parameter      | Database directory for | Not run when     |
+| -------------- | ---------------------- | ---------------- |
+| `--checkm2_db` | `CheckM2`              | `--skip_binning` |
+| `--gtdb_db`    | `GTDB-Tk`              | `--skip_binning` |
+| `--genomad_db` | `geNomad`              | `--skip_genomad` |
 
 > [!WARNING]
 > Please provide pipeline parameters via the CLI or Nextflow `-params-file` option. Custom config files including those provided by the `-c` Nextflow option can be used to provide any configuration _**except for parameters**_; see [docs](https://nf-co.re/docs/running/run-pipelines#using-parameter-files).
