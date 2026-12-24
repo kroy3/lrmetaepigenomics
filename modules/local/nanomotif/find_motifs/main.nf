@@ -93,4 +93,3 @@ EOF
     touch ${prefix}_nanomotif/bin-motifs.tsv
     """
 }
-

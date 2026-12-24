@@ -12,6 +12,7 @@ Initial release of nf-core/lrmetaepigenomics, created with the [nf-core](https:/
 - Initial pipeline scaffold created from `nf-core/tools` v4.2.2 template (`nf-core/lrmetaepigenomics`).
 - Input samplesheet schema (`sample,bam,bai,assembly`) for basecalled long-read `modBAM` and metagenomic assembly inputs.
 - Initial pipeline documentation (`README.md`) outlining the long-read metaepigenomics workflow and upstream basecalling recommendations.
+- Snapshot for the default pipeline test (`tests/default.nf.test.snap`).
 
 ### `Fixed`
 
