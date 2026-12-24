@@ -60,4 +60,3 @@ workflow BINNING_QC_TAXONOMY {
     gtdb_tsv    = ch_gtdb
     versions    = ch_versions
 }
-
