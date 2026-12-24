@@ -56,4 +56,3 @@ workflow METAEPIGENOMICS_MGE {
     genomad_summary = ch_genomad_summary
     versions        = ch_versions
 }
-
