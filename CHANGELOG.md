@@ -16,6 +16,8 @@ Initial release of nf-core/lrmetaepigenomics, created with the [nf-core](https:/
 
 ### `Fixed`
 
+- `NANOMOTIF_FIND_MOTIFS`: stop relabelling 4mC calls (ChEBI `21839`) as 6mA (`a`). nanomotif supports `21839` natively, so 4mC rows are now passed through unchanged; only codes nanomotif cannot handle (e.g. `h`, 5hmC) are dropped.
+
 ### `Dependencies`
 
 ### `Deprecated`
